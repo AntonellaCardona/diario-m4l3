@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDiary - Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo-link">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="logo" width="40" height="40">
+            <span class="logo-text">DevDiary</span>
+        </a>
+    </header>
+    <main class="main-login">
+        <form action="{{ url_for('login') }}" method="POST" class="form__card">
+            <h2>Bienvenido a DevDiary</h2>
+            
+            {% if error %}
+                <p class="error-msg" style="color: #ef4444; text-align: center; font-weight: bold;">{{ error }}</p>
+            {% endif %}
+
+            <div class="form__inputs">
+                <label for="email" class="full-width">
+                    <input class="form__input full-width" type="email" name="email" id="email" placeholder="Ingresa tu e-mail" required>
+                </label>
+
+                <!-- Crear campo de password -->
+                <label for="password" class="full-width">
+                    <input class="form__input full-width" type="password" name="password" id="password" placeholder="Ingresa tu contrasena" required>
+                </label>
+            </div>
+            
+            <button type="submit" class="form__button full-width">Iniciar Sesión</button>
+            <p style="text-align: center; margin-top: 10px; color: var(--text-muted);">
+                ¿No tienes cuenta? <a href="/reg" style="color: var(--accent); font-weight: 600;">Regístrate aquí</a>
+            </p>
+        </form>
+    </main>
+</body>
+</html>
